@@ -3,12 +3,11 @@ const fs = require("fs");
 
 const app = express();
 
-// Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 app.set("view engine", "ejs");
 
-// ================= DASHBOARD =================
+// ================= HOME =================
 app.get("/", (req, res) => {
     const data = fs.readFileSync("employees.json");
     const employees = JSON.parse(data);
@@ -16,7 +15,7 @@ app.get("/", (req, res) => {
     res.render("index", { employees });
 });
 
-// ================= ADD EMPLOYEE =================
+// ================= ADD =================
 app.post("/add", (req, res) => {
     const data = fs.readFileSync("employees.json");
     const employees = JSON.parse(data);
@@ -24,17 +23,17 @@ app.post("/add", (req, res) => {
     const newEmployee = {
         id: Date.now(),
         name: req.body.name,
-        salary: Number(req.body.salary)
+        salary: Number(req.body.salary),
+        gender: req.body.gender
     };
 
     employees.push(newEmployee);
 
     fs.writeFileSync("employees.json", JSON.stringify(employees, null, 2));
-
     res.redirect("/");
 });
 
-// ================= DELETE EMPLOYEE =================
+// ================= DELETE =================
 app.get("/delete/:id", (req, res) => {
     const data = fs.readFileSync("employees.json");
     let employees = JSON.parse(data);
@@ -42,7 +41,6 @@ app.get("/delete/:id", (req, res) => {
     employees = employees.filter(emp => emp.id != req.params.id);
 
     fs.writeFileSync("employees.json", JSON.stringify(employees, null, 2));
-
     res.redirect("/");
 });
 
@@ -56,7 +54,7 @@ app.get("/edit/:id", (req, res) => {
     res.render("edit", { employee });
 });
 
-// ================= UPDATE EMPLOYEE =================
+// ================= UPDATE =================
 app.post("/update/:id", (req, res) => {
     const data = fs.readFileSync("employees.json");
     let employees = JSON.parse(data);
@@ -65,16 +63,16 @@ app.post("/update/:id", (req, res) => {
         if (emp.id == req.params.id) {
             emp.name = req.body.name;
             emp.salary = Number(req.body.salary);
+            emp.gender = req.body.gender;
         }
         return emp;
     });
 
     fs.writeFileSync("employees.json", JSON.stringify(employees, null, 2));
-
     res.redirect("/");
 });
 
 // ================= SERVER =================
 app.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
+    console.log("Server running at http://localhost:3000");
 });

@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1771326266849,
+    "name": "khushi",
+    "email": "abc@gmail.com",
+    "gender": "Female",
+    "department": "CSE",
+    "salary": 50000,
+    "joiningDate": "2026-02-25"
+  },
+  {
+    "id": 1771326952840,
+    "name": "Yanshi",
+    "salary": 75000,
+    "gender": "Female"
+  }
+]
